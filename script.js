@@ -89,31 +89,37 @@ const products = [
         id: 1,
         title_ar: "مستقبل الذكاء الاصطناعي",
         title_en: "Future of AI",
-        author_ar: "د. أحمد كمال",
-        author_en: "Dr. Ahmed Kamal",
+        author_ar: "أ.ر. شارما",
+        author_en: "A.R. Sharma",
         price: 29.99,
         category: "tech",
-        image: "assets/tech.png"
+        image: "assets/tech_cover.png",
+        desc_ar: "استكشف أحدث التطورات في عالم الذكاء الاصطناعي وكيف سيشكل مستقبل البشرية، من التعلم الآلي إلى الشبكات العصبية العميقة.",
+        desc_en: "Explore the latest advancements in AI and how it will shape humanity's future, from machine learning to deep neural networks."
     },
     {
         id: 2,
-        title_ar: "فن اللامبالاة",
+        title_ar: "فن عدم الاستسلام",
         title_en: "The Art of Not Giving Up",
-        author_ar: "مارك مانسون",
-        author_en: "Mark Manson",
+        author_ar: "إلارا فانس",
+        author_en: "Elara Vance",
         price: 15.50,
         category: "business",
-        image: "assets/business.png"
+        image: "assets/business_cover.png",
+        desc_ar: "دليل عملي وملهم للنجاح في عالم الأعمال والحياة، يقدم استراتيجيات ذهنية للتغلب على العقبات وتحقيق الأهداف.",
+        desc_en: "A practical and inspiring guide to success in business and life, offering mental strategies to overcome obstacles and achieve goals."
     },
     {
         id: 3,
-        title_ar: "رواية الزمن الجميل",
+        title_ar: "الزمن الجميل",
         title_en: "The Beautiful Time",
-        author_ar: "نجيب محفوظ",
-        author_en: "Naguib Mahfouz",
+        author_ar: "إلارا فانس",
+        author_en: "Elara Vance",
         price: 12.00,
         category: "novel",
-        image: "assets/novel.png"
+        image: "assets/novel_cover.png",
+        desc_ar: "رواية مؤثرة تأخذك في رحلة عبر الزمن إلى حقبة الخمسينيات، حيث تتشابك قصص الحب والكفاح في مدينة نابضة بالحياة.",
+        desc_en: "A moving novel that takes you back to the 1950s, where stories of love and struggle intertwine in a vibrant city."
     },
     {
         id: 4,
@@ -123,7 +129,9 @@ const products = [
         author_en: "Sarah Ali",
         price: 45.00,
         category: "tech",
-        image: "assets/tech.png"
+        image: "assets/tech_cover.png",
+        desc_ar: "المرجع الشامل لكل مصمم يطمح لإنشاء تجارب مستخدم استثنائية، يغطي المبادئ الأساسية وأحدث الأدوات.",
+        desc_en: "The comprehensive guide for every designer aspiring to create exceptional user experiences, covering fundamentals and latest tools."
     },
     {
         id: 5,
@@ -133,7 +141,9 @@ const products = [
         author_en: "John Smith",
         price: 22.99,
         category: "business",
-        image: "assets/business.png"
+        image: "assets/business_cover.png",
+        desc_ar: "خطواتك الأولى نحو بناء مشروعك الخاص، من الفكرة إلى التنفيذ، مع نصائح عملية من رواد أعمال ناجحين.",
+        desc_en: "Your first steps towards building your own venture, from idea to execution, with practical advice from successful entrepreneurs."
     },
     {
         id: 6,
@@ -143,7 +153,9 @@ const products = [
         author_en: "Laila Mahmoud",
         price: 35.00,
         category: "art",
-        image: "assets/novel.png"
+        image: "assets/novel_cover.png",
+        desc_ar: "رحلة بصرية ومعرفية عبر أهم الحركات الفنية في العصر الحديث، وتحليل لأبرز الأعمال التي شكلت وعينا الجمالي.",
+        desc_en: "A visual and cognitive journey through the most important art movements of the modern era, analyzing works that shaped our aesthetic consciousness."
     }
 ];
 
@@ -250,6 +262,9 @@ function renderProducts(filter = 'all') {
                         <i class="fa-solid fa-plus"></i>
                     </button>
                 </div>
+                <p class="product-desc" style="color:var(--text-muted); font-size:0.85rem; margin-top:0.8rem; height: 60px; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical;">
+                    ${currentLang === 'ar' ? product.desc_ar : product.desc_en}
+                </p>
             </div>
         </div>
     `).join('');
