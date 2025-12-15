@@ -171,6 +171,8 @@ const filterBtns = document.querySelectorAll('.filter-btn');
 
 // Initialization
 document.addEventListener('DOMContentLoaded', () => {
+    // Load saved language
+    loadLanguage();
     renderCategories();
     renderProducts();
     updateLanguage();
@@ -189,11 +191,62 @@ document.addEventListener('DOMContentLoaded', () => {
             renderProducts(filter);
         });
     });
+
+    // Mobile Menu
+    const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+    const navLinks = document.querySelector('.nav-links');
+
+    if (mobileMenuBtn) {
+        mobileMenuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            const icon = mobileMenuBtn.querySelector('i');
+            if (navLinks.classList.contains('active')) {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-xmark');
+            } else {
+                icon.classList.remove('fa-xmark');
+                icon.classList.add('fa-bars');
+            }
+        });
+    }
+
+    // Close mobile menu when clicking a link
+    document.querySelectorAll('.nav-links a').forEach(link => {
+        link.addEventListener('click', () => {
+            navLinks.classList.remove('active');
+            if (mobileMenuBtn) {
+                const icon = mobileMenuBtn.querySelector('i');
+                icon.classList.remove('fa-xmark');
+                icon.classList.add('fa-bars');
+            }
+        });
+    });
 });
 
 // Functions
+let cartCount = 0;
+const cartBadge = document.querySelector('.cart-badge');
+
+function updateCartCount() {
+    cartCount++;
+    cartBadge.textContent = cartCount;
+    cartBadge.classList.add('bump');
+    setTimeout(() => cartBadge.classList.remove('bump'), 300);
+}
+
+function loadLanguage() {
+    const savedLang = localStorage.getItem('site_lang');
+    if (savedLang) {
+        currentLang = savedLang;
+        document.documentElement.lang = currentLang;
+        document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+        langCodeSpan.textContent = currentLang === 'ar' ? 'EN' : 'AR';
+    }
+}
+
 function toggleLanguage() {
     currentLang = currentLang === 'ar' ? 'en' : 'ar';
+    localStorage.setItem('site_lang', currentLang);
     document.documentElement.lang = currentLang;
     document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
     langCodeSpan.textContent = currentLang === 'ar' ? 'EN' : 'AR';
@@ -212,7 +265,7 @@ function updateLanguage() {
         }
     });
 
-    // Update font family variable if needed via JS or rely on CSS/HTML dir
+    // Update font family
     if (currentLang === 'en') {
         document.body.style.fontFamily = "'Outfit', sans-serif";
     } else {
@@ -233,6 +286,13 @@ function renderProducts(filter = 'all') {
     const filtered = filter === 'all'
         ? products
         : products.filter(p => p.category === filter);
+
+    if (filtered.length === 0) {
+        productsGridEl.innerHTML = `<p style="grid-column: 1/-1; text-align: center; color: var(--text-muted);">
+            ${currentLang === 'ar' ? 'لا توجد نتائج' : 'No results found'}
+        </p>`;
+        return;
+    }
 
     productsGridEl.innerHTML = filtered.map(product => `
         <div class="product-card">
@@ -258,7 +318,7 @@ function renderProducts(filter = 'all') {
                     <span class="price">
                         ${product.price} ${translations[currentLang].price_currency}
                     </span>
-                    <button class="add-btn" aria-label="Add to Cart">
+                    <button class="add-btn" onclick="updateCartCount()" aria-label="Add to Cart">
                         <i class="fa-solid fa-plus"></i>
                     </button>
                 </div>
