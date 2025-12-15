@@ -1,0 +1,262 @@
+// Translations
+const translations = {
+    ar: {
+        site_name: "Samir SHOP",
+        nav_home: "الرئيسية",
+        nav_featured: "مميز",
+        nav_books: "الكتب",
+        nav_contact: "اتصل بنا",
+        hero_badge: "مجموعة جديدة 2024",
+        hero_title: "اكتشف عالم المعرفة الرقمية",
+        hero_subtitle: "مكتبة واسعة من الكتب الإلكترونية في مختلف المجالات، متاحة بين يديك في أي وقت وفي أي مكان.",
+        hero_cta: "تصفح الكتب",
+        hero_more: "اقرأ المزيد",
+        stat_books: "كتاب",
+        stat_readers: "قارئ",
+        categories_title: "تصفح حسب القسم",
+        shop_title: "أحدث الإصدارات",
+        filter_all: "الكل",
+        filter_tech: "تكنولوجيا",
+        filter_novel: "روايات",
+        filter_business: "أعمال",
+        feature_instant_title: "تحميل فوري",
+        feature_instant_desc: "احصل على كتابك مباشرة بعد الدفع",
+        feature_secure_title: "دفع آمن",
+        feature_secure_desc: "نضمن لك حماية كاملة لبياناتك",
+        feature_support_title: "دعم متواصل",
+        feature_support_desc: "فريق جاهز لمساعدتك 24/7",
+        newsletter_title: "اشترك في قائمتنا البريدية",
+        newsletter_desc: "احصل على أحدث الكوبونات والخصومات مباشرة إلى بريدك",
+        newsletter_btn: "اشتراك",
+        footer_desc: "وجهتك الأولى للكتب الإلكترونية العربية والعالمية.",
+        footer_links: "روابط سريعة",
+        footer_social: "تابعنا",
+        cat_tech: "تكنولوجيا",
+        cat_novel: "أدب",
+        cat_business: "بيزنس",
+        cat_art: "فنون",
+        price_currency: "دولار"
+    },
+    en: {
+        site_name: "Samir SHOP",
+        nav_home: "Home",
+        nav_featured: "Featured",
+        nav_books: "Books",
+        nav_contact: "Contact",
+        hero_badge: "New Collection 2024",
+        hero_title: "Discover Digital Knowledge",
+        hero_subtitle: "A vast library of ebooks in various fields, available at your fingertips anytime, anywhere.",
+        hero_cta: "Browse Books",
+        hero_more: "Read More",
+        stat_books: "Books",
+        stat_readers: "Readers",
+        categories_title: "Browse by Category",
+        shop_title: "Latest Releases",
+        filter_all: "All",
+        filter_tech: "Tech",
+        filter_novel: "Novels",
+        filter_business: "Business",
+        feature_instant_title: "Instant Download",
+        feature_instant_desc: "Get your book immediately after payment",
+        feature_secure_title: "Secure Payment",
+        feature_secure_desc: "We ensure full protection for your data",
+        feature_support_title: "24/7 Support",
+        feature_support_desc: "Team ready to help you anytime",
+        newsletter_title: "Subscribe to Newsletter",
+        newsletter_desc: "Get the latest coupons and discounts directly to your inbox",
+        newsletter_btn: "Subscribe",
+        footer_desc: "Your primary destination for Arabic and International ebooks.",
+        footer_links: "Quick Links",
+        footer_social: "Follow Us",
+        cat_tech: "Technology",
+        cat_novel: "Literature",
+        cat_business: "Business",
+        cat_art: "Arts",
+        price_currency: "$"
+    }
+};
+
+// Mock Data
+const categories = [
+    { id: 'tech', icon: 'fa-microchip', name_ar: 'تكنولوجيا', name_en: 'Technology' },
+    { id: 'novel', icon: 'fa-book-open', name_ar: 'أدب وروايات', name_en: 'Literature' },
+    { id: 'business', icon: 'fa-chart-line', name_ar: 'أعمال', name_en: 'Business' },
+    { id: 'art', icon: 'fa-palette', name_ar: 'فنون', name_en: 'Arts' }
+];
+
+const products = [
+    {
+        id: 1,
+        title_ar: "مستقبل الذكاء الاصطناعي",
+        title_en: "Future of AI",
+        author_ar: "د. أحمد كمال",
+        author_en: "Dr. Ahmed Kamal",
+        price: 29.99,
+        category: "tech",
+        image: "assets/tech.png"
+    },
+    {
+        id: 2,
+        title_ar: "فن اللامبالاة",
+        title_en: "The Art of Not Giving Up",
+        author_ar: "مارك مانسون",
+        author_en: "Mark Manson",
+        price: 15.50,
+        category: "business",
+        image: "assets/business.png"
+    },
+    {
+        id: 3,
+        title_ar: "رواية الزمن الجميل",
+        title_en: "The Beautiful Time",
+        author_ar: "نجيب محفوظ",
+        author_en: "Naguib Mahfouz",
+        price: 12.00,
+        category: "novel",
+        image: "assets/novel.png"
+    },
+    {
+        id: 4,
+        title_ar: "تصميم تجربة المستخدم",
+        title_en: "UX Design Mastery",
+        author_ar: "سارة علي",
+        author_en: "Sarah Ali",
+        price: 45.00,
+        category: "tech",
+        image: "assets/tech.png"
+    },
+    {
+        id: 5,
+        title_ar: "ريادة الأعمال للمبتدئين",
+        title_en: "Entrepreneurship 101",
+        author_ar: "جون سميث",
+        author_en: "John Smith",
+        price: 22.99,
+        category: "business",
+        image: "assets/business.png"
+    },
+    {
+        id: 6,
+        title_ar: "تاريخ الفن الحديث",
+        title_en: "Modern Art History",
+        author_ar: "ليلى محمود",
+        author_en: "Laila Mahmoud",
+        price: 35.00,
+        category: "art",
+        image: "assets/novel.png"
+    }
+];
+
+// State
+let currentLang = 'ar';
+
+// DOM Elements
+const categoryListEl = document.getElementById('category-list');
+const productsGridEl = document.getElementById('products-grid');
+const langToggleBtn = document.getElementById('lang-toggle');
+const langCodeSpan = langToggleBtn.querySelector('.lang-code');
+const filterBtns = document.querySelectorAll('.filter-btn');
+
+// Initialization
+document.addEventListener('DOMContentLoaded', () => {
+    renderCategories();
+    renderProducts();
+    updateLanguage();
+
+    // Event Listeners
+    langToggleBtn.addEventListener('click', toggleLanguage);
+
+    filterBtns.forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            // Remove active class from all
+            filterBtns.forEach(b => b.classList.remove('active'));
+            // Add active to clicked
+            e.target.classList.add('active');
+            // Filter
+            const filter = e.target.dataset.filter;
+            renderProducts(filter);
+        });
+    });
+});
+
+// Functions
+function toggleLanguage() {
+    currentLang = currentLang === 'ar' ? 'en' : 'ar';
+    document.documentElement.lang = currentLang;
+    document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+    langCodeSpan.textContent = currentLang === 'ar' ? 'EN' : 'AR';
+
+    updateLanguage();
+    renderCategories(); // Re-render to update names
+    renderProducts();   // Re-render to update metadata
+}
+
+function updateLanguage() {
+    const elements = document.querySelectorAll('[data-i18n]');
+    elements.forEach(el => {
+        const key = el.dataset.i18n;
+        if (translations[currentLang][key]) {
+            el.textContent = translations[currentLang][key];
+        }
+    });
+
+    // Update font family variable if needed via JS or rely on CSS/HTML dir
+    if (currentLang === 'en') {
+        document.body.style.fontFamily = "'Outfit', sans-serif";
+    } else {
+        document.body.style.fontFamily = "'Cairo', sans-serif";
+    }
+}
+
+function renderCategories() {
+    categoryListEl.innerHTML = categories.map(cat => `
+        <div class="category-card">
+            <i class="fa-solid ${cat.icon}"></i>
+            <span>${currentLang === 'ar' ? cat.name_ar : cat.name_en}</span>
+        </div>
+    `).join('');
+}
+
+function renderProducts(filter = 'all') {
+    const filtered = filter === 'all'
+        ? products
+        : products.filter(p => p.category === filter);
+
+    productsGridEl.innerHTML = filtered.map(product => `
+        <div class="product-card">
+            <div class="product-image">
+                <img src="${product.image}" alt="${currentLang === 'ar' ? product.title_ar : product.title_en}">
+                <div class="product-overlay">
+                    <button class="quick-view-btn">
+                        ${currentLang === 'ar' ? 'نظرة سريعة' : 'Quick View'}
+                    </button>
+                </div>
+            </div>
+            <div class="product-info">
+                <span class="product-category">
+                    ${getCategoryName(product.category)}
+                </span>
+                <h3 class="product-title">
+                    ${currentLang === 'ar' ? product.title_ar : product.title_en}
+                </h3>
+                <p class="product-author" style="color:var(--text-muted); font-size:0.9rem; margin-bottom:0.5rem">
+                    ${currentLang === 'ar' ? product.author_ar : product.author_en}
+                </p>
+                <div class="product-meta">
+                    <span class="price">
+                        ${product.price} ${translations[currentLang].price_currency}
+                    </span>
+                    <button class="add-btn" aria-label="Add to Cart">
+                        <i class="fa-solid fa-plus"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    `).join('');
+}
+
+function getCategoryName(id) {
+    const cat = categories.find(c => c.id === id);
+    if (!cat) return id;
+    return currentLang === 'ar' ? cat.name_ar : cat.name_en;
+}

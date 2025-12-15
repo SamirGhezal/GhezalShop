@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Samir SHOP | كتب إلكترونية</title>
+    
+    <!-- Google Fonts: Cairo for Arabic, Outfit for English -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-globes">
+        <div class="globe globe-1"></div>
+        <div class="globe globe-2"></div>
+        <div class="globe globe-3"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="glass-nav">
+        <div class="container nav-container">
+            <div class="logo">
+                <i class="fa-solid fa-book-open-reader"></i>
+                <span data-i18n="site_name">Samir SHOP</span>
+            </div>
+            
+            <ul class="nav-links">
+                <li><a href="#hero" class="active" data-i18n="nav_home">الرئيسية</a></li>
+                <li><a href="#featured" data-i18n="nav_featured">مميز</a></li>
+                <li><a href="#shop" data-i18n="nav_books">الكتب</a></li>
+                <li><a href="#contact" data-i18n="nav_contact">اتصل بنا</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <button id="lang-toggle" class="icon-btn" aria-label="Switch Language">
+                    <span class="lang-code">EN</span>
+                </button>
+                <div class="cart-icon-wrapper">
+                    <button class="icon-btn" id="cart-btn">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                    </button>
+                    <span class="cart-badge">0</span>
+                </div>
+                <button class="icon-btn mobile-menu-btn">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header id="hero" class="hero-section">
+        <div class="container hero-content">
+            <div class="hero-text">
+                <span class="badge-new" data-i18n="hero_badge">مجموعة جديدة 2024</span>
+                <h1 data-i18n="hero_title">اكتشف عالم المعرفة الرقمية</h1>
+                <p data-i18n="hero_subtitle">مكتبة واسعة من الكتب الإلكترونية في مختلف المجالات، متاحة بين يديك في أي وقت وفي أي مكان.</p>
+                <div class="hero-btns">
+                    <a href="#shop" class="btn btn-primary" data-i18n="hero_cta">تصفح الكتب</a>
+                    <a href="#featured" class="btn btn-secondary" data-i18n="hero_more">اقرأ المزيد</a>
+                </div>
+                
+                <div class="stats">
+                    <div class="stat-item">
+                        <span class="stat-number">500+</span>
+                        <span class="stat-label" data-i18n="stat_books">كتاب</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">12k</span>
+                        <span class="stat-label" data-i18n="stat_readers">قارئ</span>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="book-3d">
+                    <div class="book-cover">
+                        <i class="fa-solid fa-atom book-icon"></i>
+                        <h3 data-loc="future">المستقبل</h3>
+                        <span data-loc="author">د. سمير</span>
+                    </div>
+                    <div class="book-back"></div>
+                    <div class="book-page"></div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Categories -->
+    <section class="categories-section">
+        <div class="container">
+            <h2 class="section-title" data-i18n="categories_title">تصفح حسب القسم</h2>
+            <div class="category-list" id="category-list">
+                <!-- Injected via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Shop Section -->
+    <section id="shop" class="shop-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title" data-i18n="shop_title">أحدث الإصدارات</h2>
+                <div class="filters">
+                    <button class="filter-btn active" data-filter="all" data-i18n="filter_all">الكل</button>
+                    <button class="filter-btn" data-filter="tech" data-i18n="filter_tech">تكنولوجيا</button>
+                    <button class="filter-btn" data-filter="novel" data-i18n="filter_novel">روايات</button>
+                    <button class="filter-btn" data-filter="business" data-i18n="filter_business">أعمال</button>
+                </div>
+            </div>
+            
+            <div class="products-grid" id="products-grid">
+                <!-- Injected via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section class="features-section">
+        <div class="container features-grid">
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fa-solid fa-bolt"></i></div>
+                <h3 data-i18n="feature_instant_title">تحميل فوري</h3>
+                <p data-i18n="feature_instant_desc">احصل على كتابك مباشرة بعد الدفع</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                <h3 data-i18n="feature_secure_title">دفع آمن</h3>
+                <p data-i18n="feature_secure_desc">نضمن لك حماية كاملة لبياناتك</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fa-solid fa-headset"></i></div>
+                <h3 data-i18n="feature_support_title">دعم متواصل</h3>
+                <p data-i18n="feature_support_desc">فريق جاهز لمساعدتك 24/7</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="newsletter-section">
+        <div class="container glass-panel newsletter-content">
+            <h2 data-i18n="newsletter_title">اشترك في قائمتنا البريدية</h2>
+            <p data-i18n="newsletter_desc">احصل على أحدث الكوبونات والخصومات مباشرة إلى بريدك</p>
+            <form class="newsletter-form" onsubmit="event.preventDefault();">
+                <input type="email" placeholder="بريدك الإلكتروني..." class="input-glass">
+                <button type="submit" class="btn btn-primary" data-i18n="newsletter_btn">اشتراك</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-col">
+                <h3 class="logo-text">Samir SHOP</h3>
+                <p data-i18n="footer_desc">وجهتك الأولى للكتب الإلكترونية العربية والعالمية.</p>
+            </div>
+            <div class="footer-col">
+                <h4 data-i18n="footer_links">روابط سريعة</h4>
+                <ul>
+                    <li><a href="#" data-i18n="nav_home">الرئيسية</a></li>
+                    <li><a href="#" data-i18n="nav_books">الكتب</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4 data-i18n="footer_social">تابعنا</h4>
+                <div class="social-links">
+                    <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#"><i class="fa-brands fa-linkedin"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Samir SHOP. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
