@@ -153,7 +153,7 @@ const products = [
         author_en: "Laila Mahmoud",
         price: 35.00,
         category: "art",
-        image: "assets/novel_cover.png",
+        image: "assets/art_cover.png",
         desc_ar: "رحلة بصرية ومعرفية عبر أهم الحركات الفنية في العصر الحديث، وتحليل لأبرز الأعمال التي شكلت وعينا الجمالي.",
         desc_en: "A visual and cognitive journey through the most important art movements of the modern era, analyzing works that shaped our aesthetic consciousness."
     }
